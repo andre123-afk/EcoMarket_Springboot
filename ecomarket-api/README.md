@@ -33,7 +33,7 @@ ecomarket-api/
 ├── database/
 │   ├── schema.sql              # Crea la BD ecomarket y las tablas
 │   └── data.sql                # 4 categorías + los 12 productos del sitio original
-├── src/main/java/edu/jhcp/springboot/ecomarket/
+├── src/main/java/com/ecomarket/
 │   ├── EcoMarketApplication.java
 │   ├── controller/             # Welcome, Store, Contact, Schedule, Category, Product
 │   ├── service/                # Un servicio por controller
