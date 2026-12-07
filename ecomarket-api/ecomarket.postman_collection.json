@@ -1,0 +1,165 @@
+{
+  "info": {
+    "name": "EcoMarket API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Bienvenida",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/welcome",
+        "header": []
+      }
+    },
+    {
+      "name": "Tienda",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/store",
+        "header": []
+      }
+    },
+    {
+      "name": "Categorías",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/categories",
+        "header": []
+      }
+    },
+    {
+      "name": "Crear categoría (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jardinería\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Categoría repetida (409)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"casa y hogar\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Todos los productos",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products",
+        "header": []
+      }
+    },
+    {
+      "name": "Solo en stock",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products/available",
+        "header": []
+      }
+    },
+    {
+      "name": "Precio máximo 10",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products/by-price?maxPrice=10",
+        "header": []
+      }
+    },
+    {
+      "name": "Producto 1",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products/1",
+        "header": []
+      }
+    },
+    {
+      "name": "Producto inexistente (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products/999",
+        "header": []
+      }
+    },
+    {
+      "name": "Crear producto (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jabón de Carbón Activado\",\n  \"description\": \"Jabón artesanal sin empaque plástico\",\n  \"price\": 5.5,\n  \"available\": true,\n  \"imageUrl\": \"/img/products/img3.jpg\",\n  \"categoryId\": 3\n}"
+        }
+      }
+    },
+    {
+      "name": "Crear producto inválido (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"price\": -1,\n  \"available\": null,\n  \"categoryId\": 0\n}"
+        }
+      }
+    },
+    {
+      "name": "Actualizar producto 9 (200)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8081/api/products/9",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Desodorante de Coco Natural\",\n  \"description\": \"Ahora disponible\",\n  \"price\": 7.5,\n  \"available\": true,\n  \"imageUrl\": \"/img/products/P10.jpg\",\n  \"categoryId\": 3\n}"
+        }
+      }
+    },
+    {
+      "name": "Eliminar producto 13 (204)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8081/api/products/13",
+        "header": []
+      }
+    }
+  ]
+}

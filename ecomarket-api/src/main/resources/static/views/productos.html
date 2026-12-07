@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - EcoMarket</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/api.css">
+</head>
+<body>
+<div class="contenedor-borde">
+    <header class="encabezado-principal">
+        <div class="logotipo"><a href="../index.html">EcoMarket</a></div>
+        <nav class="navegacion-principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html" class="activo">Productos</a></li>
+                <li><a href="sobre-nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+        <div class="acciones-encabezado">
+            <a href="#buscar">🔍</a>
+            <a href="#carrito">🛒 <span class="contador-carrito">0</span></a>
+        </div>
+    </header>
+    <div class="contenedor-catalogo contenedor">
+        <!-- Antes: filtros con checkbox + CSS sobre 12 tarjetas escritas a mano.
+             Ahora: cada filtro pide los datos a la API de Spring Boot (/api/products). -->
+        <aside class="filtros-laterales">
+            <h3>Precio máximo</h3>
+            <form id="form-precio" class="buscador">
+                <input type="number" id="precio-maximo" min="0.01" step="0.01" placeholder="Ej. 10" aria-label="Precio máximo">
+                <button type="submit" class="boton boton-principal">Filtrar</button>
+            </form>
+            <h3>Categorías</h3>
+            <div id="lista-categorias">
+                <button type="button" class="etiqueta-filtro activo" data-category-id="">Todas</button>
+            </div>
+            <h3>Disponibilidad</h3>
+            <button type="button" id="filtro-stock" class="etiqueta-filtro">Solo en Stock</button>
+        </aside>
+        <main class="principal-catalogo">
+            <h2 id="titulo-catalogo">Todos nuestros productos</h2>
+            <p id="estado-catalogo" class="estado-catalogo" aria-live="polite">Cargando productos…</p>
+            <section id="rejilla" class="rejilla-catalogo-productos" aria-busy="true"></section>
+        </main>
+    </div>
+
+    <!-- Plantilla de tarjeta: misma estructura y clases CSS del diseño original. -->
+    <template id="plantilla-tarjeta">
+        <article class="tarjeta-catalogo">
+            <div class="etiqueta-tarjeta"></div>
+            <div class="imagen-tarjeta"><img src="" alt=""></div>
+            <div class="informacion-tarjeta">
+                <span class="categoria-tarjeta"></span>
+                <h3></h3>
+                <p class="descripcion-tarjeta"></p>
+                <p class="precio-producto"></p>
+            </div>
+        </article>
+    </template>
+    <footer class="pie-principal">
+        <div class="base-pie"><p>&copy; 2026 EcoMarket. Todos los derechos reservados.</p></div>
+    </footer>
+</div>
+<script src="../js/catalogo.js"></script>
+</body>
+</html>
