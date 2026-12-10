@@ -1,0 +1,148 @@
+/* Estilos añadidos para las páginas conectadas a la API. Reutiliza las variables de main.css. */
+.principal-catalogo { flex: 1; }
+.etiqueta-filtro { font: inherit; color: var(--oscuro); }
+.etiqueta-filtro.activo,
+.etiqueta-filtro[aria-pressed="true"] {
+    font-weight: bold;
+    color: var(--claro);
+    background: var(--primario-oscuro);
+    border-color: var(--primario-oscuro);
+}
+#lista-categorias { display: flex; flex-wrap: wrap; gap: .3rem; }
+.buscador { display: flex; gap: .4rem; }
+.buscador input {
+    flex: 1; min-width: 0; padding: .5rem .8rem;
+    border: 1px solid var(--gris); border-radius: 20px; font: inherit;
+}
+.buscador .boton { padding: .5rem .9rem; }
+.estado-catalogo { margin-top: .5rem; color: #6b7a86; }
+.estado-catalogo.error { color: var(--error); font-weight: 600; }
+.imagen-tarjeta img { object-fit: cover; background: var(--gris-claro); }
+.categoria-tarjeta {
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--primario-oscuro);
+}
+.descripcion-tarjeta { font-size: .9rem; color: #5d6d7e; }
+
+/* ---------- Panel admin ---------- */
+.panel-admin { display: grid; gap: 2rem; padding: 2rem 5%; }
+@media (min-width: 900px) { .panel-admin { grid-template-columns: 360px 1fr; align-items: start; } }
+.tarjeta-admin {
+    background: var(--claro); border: 1px solid rgba(0,0,0,.08);
+    border-radius: 12px; padding: 1.5rem;
+}
+.tarjeta-admin h2 { margin-bottom: 1rem; font-size: 1.2rem; }
+.campo { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .9rem; }
+.campo input, .campo select, .campo textarea {
+    padding: .6rem; border: 2px solid var(--gris); border-radius: 8px; font: inherit;
+}
+.campo-check { flex-direction: row; align-items: center; gap: .5rem; }
+.fila-botones { display: flex; gap: .5rem; flex-wrap: wrap; }
+.boton-peligro { background: var(--error); color: var(--claro); cursor: pointer; }
+.aviso { padding: .7rem 1rem; border-radius: 8px; background: #eafaf1; margin-bottom: 1rem; }
+.aviso.error { background: #fdecea; color: #922b21; }
+.aviso:empty { display: none; }
+.tabla-admin { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabla-admin th, .tabla-admin td { padding: .55rem; border-bottom: 1px solid #eee; text-align: left; }
+.tabla-admin td.acciones { white-space: nowrap; }
+.tabla-admin .boton { padding: .35rem .9rem; font-size: .85rem; }
+.contenedor-tabla { overflow-x: auto; }
+
+/* ---------- Correcciones generales ---------- */
+/* El HTML marca la página actual con class="activo" (antes el CSS buscaba .active). */
+.navegacion-principal a.activo { color: var(--primario-oscuro); font-weight: 700; border-bottom: 2px solid var(--primario); }
+.navegacion-principal ul { flex-wrap: wrap; justify-content: center; }
+button.boton, .boton { cursor: pointer; font: inherit; font-weight: 600; }
+.boton:disabled { opacity: .55; cursor: not-allowed; filter: none; }
+.icono-carrito { position: relative; white-space: nowrap; }
+.contador-carrito {
+    display: inline-block; min-width: 1.4rem; padding: 0 .35rem; border-radius: 999px;
+    background: var(--primario-oscuro); color: var(--claro); font-size: .8rem; text-align: center;
+}
+.pagina-blanca { background: rgba(255, 255, 255, .94); border-radius: 16px; padding: 2rem; margin: 2rem auto; }
+.texto-suave { color: #5d6d7e; font-size: .92rem; }
+
+/* ---------- Tarjetas de producto con botón de compra ---------- */
+.acciones-tarjeta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: auto; }
+.stock-tarjeta { font-size: .85rem; color: #5d6d7e; }
+.boton-comprar { padding: .55rem 1.1rem; font-size: .9rem; }
+
+/* ---------- Notificación flotante ---------- */
+.notificacion {
+    position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 500; max-width: 340px;
+    padding: .9rem 1.2rem; border-radius: 10px; background: var(--primario-oscuro); color: var(--claro);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .2); opacity: 0; transform: translateY(12px);
+    transition: opacity .25s ease, transform .25s ease; pointer-events: none;
+}
+.notificacion.visible { opacity: 1; transform: translateY(0); }
+.notificacion.error { background: var(--error); }
+
+/* ---------- Carrito ---------- */
+.disposicion-carrito { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) { .disposicion-carrito { grid-template-columns: 1fr 380px; align-items: start; } }
+.lista-lineas { display: grid; gap: 1rem; }
+.linea-carrito {
+    display: grid; grid-template-columns: 72px 1fr; gap: .4rem 1rem; align-items: center;
+    padding-bottom: 1rem; border-bottom: 1px solid #eee;
+}
+.linea-carrito img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; grid-row: span 2; background: var(--gris-claro); }
+.linea-carrito h3 { font-size: 1rem; }
+.linea-controles { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.cantidad { display: inline-flex; align-items: center; border: 1px solid var(--gris); border-radius: 999px; overflow: hidden; }
+.cantidad button { border: none; background: var(--gris-claro); width: 2rem; height: 2rem; cursor: pointer; font-size: 1rem; }
+.cantidad span { min-width: 2rem; text-align: center; font-weight: 600; }
+.enlace-quitar { background: none; border: none; color: var(--error); cursor: pointer; font: inherit; font-size: .88rem; }
+.aviso-linea { grid-column: 2; color: #922b21; font-size: .88rem; font-weight: 600; }
+.subtotal-linea { margin-left: auto; font-weight: 700; }
+.resumen-totales { display: grid; gap: .4rem; margin-bottom: 1rem; }
+.resumen-totales div { display: flex; justify-content: space-between; }
+.resumen-totales .total { font-size: 1.25rem; font-weight: 800; border-top: 1px solid #eee; padding-top: .5rem; }
+.metodos-pago { display: grid; gap: .4rem; border: none; margin-bottom: 1rem; }
+.metodos-pago legend { font-weight: 600; margin-bottom: .3rem; }
+.metodos-pago label {
+    display: flex; gap: .5rem; align-items: center; padding: .5rem .7rem;
+    border: 1px solid var(--gris); border-radius: 8px; cursor: pointer;
+}
+.metodos-pago label:has(input:checked) { border-color: var(--primario-oscuro); background: #eafaf1; }
+.carrito-vacio { text-align: center; padding: 2rem 1rem; }
+.carrito-vacio .boton { margin-top: 1rem; }
+
+/* ---------- Pedido ---------- */
+.estado-pedido {
+    display: inline-block; padding: .25rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700;
+    background: #eef2f5; color: var(--oscuro);
+}
+.estado-PENDIENTE { background: #fff4d6; color: #8a6100; }
+.estado-PAGADO { background: #e3f2fd; color: #1565c0; }
+.estado-ENVIADO { background: #ede7f6; color: #5e35b1; }
+.estado-ENTREGADO { background: #e8f5e9; color: #2e7d32; }
+.estado-CANCELADO { background: #fdecea; color: #922b21; }
+.datos-pedido { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
+@media (min-width: 700px) { .datos-pedido { grid-template-columns: 1fr 1fr; } }
+.datos-pedido dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; }
+.datos-pedido dt { font-weight: 600; }
+
+/* ---------- Pestañas del panel admin ---------- */
+.pestanas { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1.5rem 5% 0; }
+.pestanas button {
+    font: inherit; padding: .55rem 1.2rem; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--primario-oscuro); background: var(--claro); color: var(--primario-oscuro); font-weight: 600;
+}
+.pestanas button[aria-selected="true"] { background: var(--primario-oscuro); color: var(--claro); }
+.pestanas a { margin-left: auto; align-self: center; color: var(--primario-oscuro); font-weight: 600; }
+.panel-admin[hidden] { display: none; }
+.panel-una-columna { grid-template-columns: 1fr !important; }
+.boton-mini { padding: .3rem .8rem; font-size: .82rem; }
+.mensaje-texto { white-space: pre-wrap; max-width: 520px; }
+
+/* ---------- Contacto ---------- */
+.datos-tienda { display: grid; gap: .3rem; margin: 1rem 0; padding: 1rem; border-radius: 10px; background: #edf8ef; }
+
+/* ---------- Ajustes visuales tras la revisión ---------- */
+.contenido-hero h1, .contenido-hero p { text-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+.acciones-tarjeta { flex-wrap: wrap; }
+.boton-comprar, .stock-tarjeta { white-space: nowrap; }
+.filtros-laterales h3 { margin: 1.2rem 0 .5rem; font-size: 1.05rem; }
+.filtros-laterales h3:first-child { margin-top: 0; }
+/* Un elemento con el atributo hidden siempre se oculta (antes .boton y los grid lo mostraban). */
+[hidden] { display: none !important; }
+textarea, input, select { font: inherit; }

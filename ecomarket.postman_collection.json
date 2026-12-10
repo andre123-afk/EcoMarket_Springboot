@@ -1,0 +1,384 @@
+{
+  "info": {
+    "name": "EcoMarket API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "EcoMarket v2 (S01-S07). La sección de pedidos se ejecuta en orden para ver el flujo completo. Swagger: http://localhost:8081/swagger-ui.html"
+  },
+  "item": [
+    {
+      "name": "Bienvenida",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/welcome",
+        "header": []
+      }
+    },
+    {
+      "name": "Tienda",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/store",
+        "header": []
+      }
+    },
+    {
+      "name": "Categorías",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/categories",
+        "header": []
+      }
+    },
+    {
+      "name": "Crear categoría (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jardinería\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Categoría repetida (409)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"casa y hogar\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Todos los productos",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products",
+        "header": []
+      }
+    },
+    {
+      "name": "Solo en stock",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products/available",
+        "header": []
+      }
+    },
+    {
+      "name": "Precio máximo 10",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products/by-price?maxPrice=10",
+        "header": []
+      }
+    },
+    {
+      "name": "Producto 1",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products/1",
+        "header": []
+      }
+    },
+    {
+      "name": "Producto inexistente (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/products/999",
+        "header": []
+      }
+    },
+    {
+      "name": "Crear producto (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jabón de Carbón Activado\",\n  \"description\": \"Jabón artesanal sin empaque plástico\",\n  \"price\": 5.5,\n  \"available\": true,\n  \"imageUrl\": \"/img/products/img3.jpg\",\n  \"categoryId\": 3,\n  \"stock\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "Crear producto inválido (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"price\": -1,\n  \"available\": null,\n  \"categoryId\": 0\n}"
+        }
+      }
+    },
+    {
+      "name": "Actualizar producto 9 (200)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8081/api/products/9",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Desodorante de Coco Natural\",\n  \"description\": \"Ahora disponible\",\n  \"price\": 7.5,\n  \"available\": true,\n  \"imageUrl\": \"/img/products/P10.jpg\",\n  \"categoryId\": 3,\n  \"stock\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "Eliminar producto 13 (204 si available=false; si no, 409)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8081/api/products/13",
+        "header": []
+      }
+    },
+    {
+      "name": "Destacados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/api/products/featured"
+      }
+    },
+    {
+      "name": "Precio negativo (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/api/products/by-price?maxPrice=-1"
+      }
+    },
+    {
+      "name": "Cotizar carrito",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/cart/quote",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 1\n    },\n    {\n      \"productId\": 9,\n      \"quantity\": 1\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Crear pedido (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Ana Pérez\",\n  \"customerEmail\": \"ana@example.com\",\n  \"customerPhone\": \"+57 300 123 4567\",\n  \"shippingAddress\": \"Calle 10 # 5-20, Cúcuta\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"productId\": 3,\n      \"quantity\": 1\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Pedido sin stock (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Ana Pérez\",\n  \"customerEmail\": \"ana@example.com\",\n  \"customerPhone\": \"+57 300 123 4567\",\n  \"shippingAddress\": \"Calle 10 # 5-20, Cúcuta\",\n  \"items\": [\n    {\n      \"productId\": 9,\n      \"quantity\": 1\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Pedido inválido (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"\",\n  \"customerEmail\": \"no-es-correo\",\n  \"items\": []\n}"
+        }
+      }
+    },
+    {
+      "name": "Pedidos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/api/orders"
+      }
+    },
+    {
+      "name": "Pedidos pendientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/api/orders?status=PENDIENTE"
+      }
+    },
+    {
+      "name": "Pedido 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/api/orders/1"
+      }
+    },
+    {
+      "name": "Pagar pedido 1 (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/orders/1/payment",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"method\": \"NEQUI\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Pagar otra vez (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/orders/1/payment",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"method\": \"NEQUI\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Marcar enviado",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/orders/1/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ENVIADO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Marcar entregado",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/orders/1/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ENTREGADO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Cancelar pedido",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/orders/1/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"CANCELADO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Enviar mensaje (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana Pérez\",\n  \"email\": \"ana@example.com\",\n  \"message\": \"¿Hacen envíos a Bogotá?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Mensajes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/api/messages"
+      }
+    }
+  ]
+}

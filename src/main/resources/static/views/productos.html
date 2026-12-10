@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de productos - EcoMarket</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/api.css">
+</head>
+<body>
+<div class="contenedor-borde">
+    <header class="encabezado-principal">
+        <div class="logotipo"><a href="../index.html">EcoMarket</a></div>
+        <nav class="navegacion-principal" aria-label="Principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html" class="activo" aria-current="page">Productos</a></li>
+                <li><a href="sobre-nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+        <div class="acciones-encabezado">
+            <a href="productos.html" aria-label="Buscar en el catálogo">🔍</a>
+            <a href="carrito.html" class="icono-carrito" aria-label="Ver carrito">🛒 <span class="contador-carrito">0</span></a>
+        </div>
+    </header>
+    <div class="contenedor-catalogo contenedor">
+        <!-- Cada filtro pide los datos a Spring Boot; el navegador no filtra nada. -->
+        <aside class="filtros-laterales">
+            <h3>Precio máximo</h3>
+            <form id="form-precio" class="buscador">
+                <input type="number" id="precio-maximo" min="0" step="0.01" placeholder="Ej. 10" aria-label="Precio máximo en USD" required>
+                <button type="submit" class="boton boton-principal">Filtrar</button>
+            </form>
+            <h3>Categorías</h3>
+            <div id="lista-categorias">
+                <button type="button" class="etiqueta-filtro activo" data-category-id="">Todas</button>
+            </div>
+            <h3>Disponibilidad</h3>
+            <button type="button" id="filtro-stock" class="etiqueta-filtro">Solo en stock</button>
+        </aside>
+        <main class="principal-catalogo">
+            <h2 id="titulo-catalogo">Todos nuestros productos</h2>
+            <p id="estado-catalogo" class="estado-catalogo" aria-live="polite">Cargando productos…</p>
+            <section id="rejilla" class="rejilla-catalogo-productos" aria-busy="true"></section>
+        </main>
+    </div>
+
+    <template id="plantilla-tarjeta">
+        <article class="tarjeta-catalogo">
+            <div class="etiqueta-tarjeta"></div>
+            <div class="imagen-tarjeta"><img src="" alt=""></div>
+            <div class="informacion-tarjeta">
+                <span class="categoria-tarjeta"></span>
+                <h3></h3>
+                <p class="descripcion-tarjeta"></p>
+                <p class="precio-producto"></p>
+                <div class="acciones-tarjeta">
+                    <span class="stock-tarjeta"></span>
+                    <button type="button" class="boton boton-principal boton-comprar">Añadir 🛒</button>
+                </div>
+            </div>
+        </article>
+    </template>
+    <footer class="pie-principal">
+        <div class="contenedor-pie">
+            <div class="informacion-pie">
+                <h3>EcoMarket</h3>
+                <p>Promoviendo un estilo de vida consciente y respetuoso con el medio ambiente.</p>
+                <a class="correo-pie" href="mailto:contacto@ecomarket.example.com">contacto@ecomarket.example.com</a>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="productos.html">Catálogo</a></li>
+                    <li><a href="carrito.html">Mi carrito</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Administración</h4>
+                <ul>
+                    <li><a href="admin.html">Panel admin</a></li>
+                    <li><a href="/swagger-ui.html">Documentación de la API</a></li>
+                </ul>
+            </div>
+            <div class="redes-pie">
+                <h4>Síguenos</h4>
+                <div class="iconos-sociales">
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="base-pie">
+            <p>&copy; 2026 EcoMarket. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</div>
+<script src="../js/comun.js"></script>
+<script src="../js/catalogo.js"></script>
+</body>
+</html>

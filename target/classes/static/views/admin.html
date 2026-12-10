@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de administración - EcoMarket</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/api.css">
+</head>
+<body>
+<div class="contenedor-borde">
+    <header class="encabezado-principal">
+        <div class="logotipo"><a href="../index.html">EcoMarket</a></div>
+        <nav class="navegacion-principal" aria-label="Principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="sobre-nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+        <div class="acciones-encabezado">
+            <a href="productos.html" aria-label="Buscar en el catálogo">🔍</a>
+            <a href="carrito.html" class="icono-carrito" aria-label="Ver carrito">🛒 <span class="contador-carrito">0</span></a>
+        </div>
+    </header>
+    <nav class="pestanas" role="tablist" aria-label="Secciones del panel">
+        <button type="button" role="tab" aria-selected="true" data-panel="panel-productos">Productos</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="panel-categorias">Categorías</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="panel-pedidos">Pedidos</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="panel-mensajes">Mensajes</button>
+        <a href="/swagger-ui.html" target="_blank" rel="noopener">Swagger UI ↗</a>
+    </nav>
+    <p id="aviso" class="aviso" role="status" aria-live="polite" style="margin:1rem 5% 0"></p>
+
+    <!-- ===================== Productos ===================== -->
+    <div id="panel-productos" class="panel-admin" role="tabpanel">
+        <section class="tarjeta-admin">
+            <h2 id="titulo-form">Nuevo producto</h2>
+            <form id="form-producto" novalidate>
+                <input type="hidden" id="producto-id">
+                <div class="campo"><label for="nombre">Nombre *</label><input id="nombre" maxlength="120"></div>
+                <div class="campo"><label for="descripcion">Descripción</label><textarea id="descripcion" maxlength="255" rows="3"></textarea></div>
+                <div class="campo"><label for="precio">Precio (USD) *</label><input id="precio" type="number" min="0.01" step="0.01"></div>
+                <div class="campo"><label for="stock">Stock (unidades) *</label><input id="stock" type="number" min="0" step="1" value="0"></div>
+                <div class="campo"><label for="categoria">Categoría *</label><select id="categoria"></select></div>
+                <div class="campo"><label for="imagen">Ruta de imagen</label><input id="imagen" maxlength="255" placeholder="/img/products/P6.jpg"></div>
+                <div class="campo campo-check"><input id="disponible" type="checkbox" checked><label for="disponible">Publicado (a la venta)</label></div>
+                <div class="fila-botones">
+                    <button type="submit" id="boton-guardar" class="boton boton-principal">Crear producto</button>
+                    <button type="button" id="boton-cancelar" class="boton boton-secundario" hidden>Cancelar</button>
+                </div>
+            </form>
+        </section>
+        <section class="tarjeta-admin">
+            <h2>Productos <span id="contador-productos"></span></h2>
+            <div class="contenedor-tabla">
+                <table class="tabla-admin">
+                    <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Publicado</th><th></th></tr></thead>
+                    <tbody id="tabla-productos"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== Categorías ===================== -->
+    <div id="panel-categorias" class="panel-admin" role="tabpanel" hidden>
+        <section class="tarjeta-admin">
+            <h2>Nueva categoría</h2>
+            <form id="form-categoria" novalidate>
+                <div class="campo"><label for="nombre-categoria">Nombre *</label><input id="nombre-categoria" maxlength="80" placeholder="Ej. Jardinería"></div>
+                <button type="submit" class="boton boton-principal">Agregar</button>
+            </form>
+        </section>
+        <section class="tarjeta-admin">
+            <h2>Categorías</h2>
+            <p class="texto-suave">Solo se puede eliminar una categoría sin productos.</p>
+            <div class="contenedor-tabla">
+                <table class="tabla-admin">
+                    <thead><tr><th>ID</th><th>Nombre</th><th></th></tr></thead>
+                    <tbody id="tabla-categorias"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== Pedidos ===================== -->
+    <div id="panel-pedidos" class="panel-admin panel-una-columna" role="tabpanel" hidden>
+        <section class="tarjeta-admin">
+            <h2>Pedidos <span id="contador-pedidos"></span></h2>
+            <div class="fila-botones" style="margin-bottom:1rem">
+                <label for="filtro-estado">Estado:</label>
+                <select id="filtro-estado" style="padding:.4rem;border-radius:8px">
+                    <option value="">Todos</option>
+                    <option value="PENDIENTE">Pendiente de pago</option>
+                    <option value="PAGADO">Pagado</option>
+                    <option value="ENVIADO">Enviado</option>
+                    <option value="ENTREGADO">Entregado</option>
+                    <option value="CANCELADO">Cancelado</option>
+                </select>
+            </div>
+            <div class="contenedor-tabla">
+                <table class="tabla-admin">
+                    <thead><tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Total</th><th>Pago</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody id="tabla-pedidos"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== Mensajes ===================== -->
+    <div id="panel-mensajes" class="panel-admin panel-una-columna" role="tabpanel" hidden>
+        <section class="tarjeta-admin">
+            <h2>Mensajes de contacto</h2>
+            <div class="contenedor-tabla">
+                <table class="tabla-admin">
+                    <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>Mensaje</th></tr></thead>
+                    <tbody id="tabla-mensajes"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <footer class="pie-principal">
+        <div class="contenedor-pie">
+            <div class="informacion-pie">
+                <h3>EcoMarket</h3>
+                <p>Promoviendo un estilo de vida consciente y respetuoso con el medio ambiente.</p>
+                <a class="correo-pie" href="mailto:contacto@ecomarket.example.com">contacto@ecomarket.example.com</a>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="productos.html">Catálogo</a></li>
+                    <li><a href="carrito.html">Mi carrito</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Administración</h4>
+                <ul>
+                    <li><a href="admin.html">Panel admin</a></li>
+                    <li><a href="/swagger-ui.html">Documentación de la API</a></li>
+                </ul>
+            </div>
+            <div class="redes-pie">
+                <h4>Síguenos</h4>
+                <div class="iconos-sociales">
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="base-pie">
+            <p>&copy; 2026 EcoMarket. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</div>
+<script src="../js/comun.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

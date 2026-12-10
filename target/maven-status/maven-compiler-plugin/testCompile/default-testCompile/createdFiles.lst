@@ -1,0 +1,5 @@
+com/ecomarket/service/ProductServiceTest.class
+com/ecomarket/service/OrderServiceTest.class
+com/ecomarket/GlobalExceptionHandlerTest.class
+com/ecomarket/OrderValidationTest.class
+com/ecomarket/ProductValidationTest.class
