@@ -1,7 +1,17 @@
 .contenedor-borde {
     border: 3px solid var(--primario);
-    margin: 2% 2.5% 7%;
-    border-radius: 20px;
+    margin: 2vh 2.5% 0;
+    border-radius: 20px 20px 0 0;
+    min-height: calc(98vh - 6px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.contenedor-borde > main,
+.contenedor-borde > .panel-admin,
+.contenedor-borde > .contenedor-catalogo {
+    flex: 0 0 auto;
 }
 
 .encabezado-principal {
@@ -98,28 +108,89 @@
 }
 
 .pie-principal {
-    background: var(--oscuro);
+    background: linear-gradient(135deg, #23362f 0%, #1f2d29 100%);
     color: var(--gris-claro);
-    padding: 3rem 5% 1rem;
-    margin-top: 4rem;
+    padding: 1.25rem 5%;
+    margin-top: auto;
+    border-radius: 0;
+    width: 100%;
 }
 
 .contenedor-pie {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 2rem;
-    border-bottom: 1px solid rgba(255, 255, 255, .1);
-    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    padding-bottom: 2.5rem;
+}
+
+.contenedor-pie h3,
+.contenedor-pie h4 {
+    color: var(--claro);
+    margin-bottom: .9rem;
+}
+
+.informacion-pie h3 {
+    color: var(--primario);
+    font-size: 1.8rem;
+}
+
+.informacion-pie p,
+.correo-pie {
+    max-width: 360px;
+    line-height: 1.7;
+}
+
+.correo-pie {
+    display: inline-block;
+    margin-top: .7rem;
+    color: #a8dfbd;
+}
+
+.enlaces-pie ul {
+    display: grid;
+    gap: .65rem;
+}
+
+.enlaces-pie a,
+.iconos-sociales a {
+    transition: color .2s ease, transform .2s ease;
+}
+
+.enlaces-pie a:hover,
+.correo-pie:hover,
+.iconos-sociales a:hover {
+    color: var(--primario);
+}
+
+.iconos-sociales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.iconos-sociales a {
+    min-width: 92px;
+    padding: .55rem .8rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .04);
+    font-size: .85rem;
 }
 
 .base-pie {
     text-align: center;
-    padding-top: 1.5rem;
+    padding-top: 1.25rem;
     font-size: .9rem;
-    color: var(--gris);
+    color: rgba(255, 255, 255, .65);
 }
 
 @media (min-width: 600px) {
+
+    .contenedor-pie {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     .rejilla-productos-inicio,
     .rejilla-catalogo-productos {
@@ -177,7 +248,6 @@
     }
 
     .contenedor-pie {
-        flex-direction: row;
-        justify-content: space-between;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
     }
 }
