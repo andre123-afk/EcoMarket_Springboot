@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -92,6 +93,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return super.handleExceptionInternal(exception, safeBody, headers, status, request);
     }
 
+    // S08: BadCredentialsException hereda de AuthenticationException y llega aquí desde el login.
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ProblemDetail> handleAuthentication(AuthenticationException exception) {
+        // Mensaje idéntico para usuario desconocido y contraseña incorrecta.
+        return ResponseEntity.status(401).header("WWW-Authenticate", "Bearer")
+                .body(problem(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos."));
+    }
+
     // Cualquier otro error: 500 con mensaje seguro. El detalle técnico queda en el log.
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleUnexpected(Exception exception) {
@@ -105,6 +114,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail body = ProblemDetail.forStatusAndDetail(status, detail);
         body.setTitle(switch (status.value()) {
             case 400 -> "Petición inválida";
+            case 401 -> "Autenticación requerida";
             case 404 -> "Recurso no encontrado";
             case 409 -> "Conflicto de negocio";
             case 500 -> "Error interno";

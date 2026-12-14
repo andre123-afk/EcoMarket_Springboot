@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ProblemDetail;
@@ -88,6 +89,7 @@ public class ProductController {
     }
 
     @PostMapping
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Crear un producto", description = "MySQL asigna el ID. La categoría debe existir.")
     @ApiResponses({
         @ApiResponse(responseCode = "201", description = "Producto creado", useReturnTypeSchema = true,
@@ -96,6 +98,8 @@ public class ProductController {
         @ApiResponse(responseCode = "400", description = "Campos inválidos",
                 content = @Content(mediaType = "application/problem+json",
                         schema = @Schema(implementation = ValidationProblemDetail.class))),
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "404", description = "La categoría no existe",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
@@ -106,12 +110,15 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Actualizar un producto", description = "Sustituye todos los campos editables y conserva el ID.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Producto actualizado", useReturnTypeSchema = true),
         @ApiResponse(responseCode = "400", description = "Campos inválidos",
                 content = @Content(mediaType = "application/problem+json",
                         schema = @Schema(implementation = ValidationProblemDetail.class))),
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "404", description = "El producto o la categoría no existe",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
@@ -121,10 +128,13 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Eliminar un producto", description = "Primero debe estar como no disponible "
             + "(available=false) y no debe aparecer en pedidos; si no, responde 409.")
     @ApiResponses({
         @ApiResponse(responseCode = "204", description = "Producto eliminado", content = @Content),
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "404", description = "El producto no existe",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "409", description = "Sigue disponible o tiene pedidos",

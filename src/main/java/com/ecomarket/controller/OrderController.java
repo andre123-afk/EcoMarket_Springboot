@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ProblemDetail;
@@ -35,7 +36,10 @@ public class OrderController {
     }
 
     @GetMapping
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Listar pedidos", description = "Más recientes primero. Filtro opcional por estado.")
+    @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     public List<OrderResponse> findAll(
             @Parameter(description = "PENDIENTE, PAGADO, ENVIADO, ENTREGADO o CANCELADO", example = "PAGADO")
             @RequestParam(name = "status", required = false) String status) {
@@ -89,10 +93,13 @@ public class OrderController {
     }
 
     @PutMapping("/{id}/status")
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Cambiar el estado", description = "PENDIENTE→CANCELADO; PAGADO→ENVIADO o CANCELADO; "
             + "ENVIADO→ENTREGADO. Cancelar devuelve el stock y reembolsa el pago.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Estado actualizado", useReturnTypeSchema = true),
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "404", description = "El pedido no existe",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "409", description = "Transición no permitida",
