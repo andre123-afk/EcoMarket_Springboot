@@ -36,15 +36,18 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-// Filtros reales, login real y firma real; servicios simulados, sin MySQL.
+// Filtros reales, login real, roles reales y CORS real; servicios simulados, sin MySQL.
 @SpringJUnitConfig(SecurityFlowTest.Config.class)
 @WebAppConfiguration
 @TestPropertySource(properties = {
-        "ecomarket.auth.username=admin-test",
-        "ecomarket.auth.password=test-password-only",
+        "ecomarket.auth.admin.username=admin-test",
+        "ecomarket.auth.admin.password=admin-password-only",
+        "ecomarket.auth.customer.username=customer-test",
+        "ecomarket.auth.customer.password=customer-password-only",
         "ecomarket.jwt.secret=secret-key-ecomarket-spring-boot-s08",
         "ecomarket.jwt.issuer=ecomarket-test",
-        "ecomarket.jwt.ttl-seconds=900"
+        "ecomarket.jwt.ttl-seconds=900",
+        "ecomarket.cors.origin=http://127.0.0.1:5500"
 })
 class SecurityFlowTest {
     @Configuration
@@ -87,15 +90,23 @@ class SecurityFlowTest {
         mvc = MockMvcBuilders.webAppContextSetup(context).addFilters(filters).build();
     }
 
-    String login() throws Exception {
+    String login(String username, String password) throws Exception {
         var response = mvc.perform(post("/api/auth/login")
                         .contentType("application/json")
-                        .content("{\"username\":\"admin-test\",\"password\":\"test-password-only\"}"))
+                        .content("{\"username\":\"" + username + "\",\"password\":\"" + password + "\"}"))
                 .andExpect(status().isOk())
                 .andExpect(header().string("Cache-Control", containsString("no-store")))
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
                 .andReturn().getResponse();
         return mapper.readTree(response.getContentAsString()).get("accessToken").asText();
+    }
+
+    String loginAdmin() throws Exception {
+        return login("admin-test", "admin-password-only");
+    }
+
+    String loginCustomer() throws Exception {
+        return login("customer-test", "customer-password-only");
     }
 
     String signed(String issuer, Instant expires) {
@@ -104,6 +115,7 @@ class SecurityFlowTest {
                 JwtClaimsSet.builder()
                         .issuer(issuer)
                         .subject("admin-test")
+                        .claim("roles", List.of("ADMIN"))
                         .issuedAt(Instant.now().minusSeconds(600))
                         .expiresAt(expires)
                         .build())).getTokenValue();
@@ -118,7 +130,7 @@ class SecurityFlowTest {
     }
 
     @Test
-    void adminEndpointsRequireTokenBeforeCallingServices() throws Exception {
+    void visitorReceives401OnAdminEndpointsBeforeCallingServices() throws Exception {
         for (String resource : List.of("products", "categories")) {
             mvc.perform(post("/api/" + resource).contentType("application/json").content("{}"))
                     .andExpect(status().isUnauthorized())
@@ -137,10 +149,47 @@ class SecurityFlowTest {
     }
 
     @Test
-    void loginAndMeUseAuthenticatedSubject() throws Exception {
-        mvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + login()))
+    void customerReceives403OnAdminEndpointsButCanReadMe() throws Exception {
+        String customerToken = loginCustomer();
+        mvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + customerToken))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.username").value("admin-test"));
+                .andExpect(jsonPath("$.username").value("customer-test"))
+                .andExpect(jsonPath("$.roles[0]").value("CUSTOMER"));
+
+        for (String resource : List.of("products", "categories")) {
+            mvc.perform(post("/api/" + resource)
+                            .header("Authorization", "Bearer " + customerToken)
+                            .contentType("application/json")
+                            .content("{}"))
+                    .andExpect(status().isForbidden())
+                    .andExpect(content().contentTypeCompatibleWith("application/problem+json"));
+            mvc.perform(put("/api/" + resource + "/1")
+                            .header("Authorization", "Bearer " + customerToken)
+                            .contentType("application/json")
+                            .content("{}"))
+                    .andExpect(status().isForbidden());
+            mvc.perform(delete("/api/" + resource + "/1")
+                            .header("Authorization", "Bearer " + customerToken))
+                    .andExpect(status().isForbidden());
+        }
+        mvc.perform(get("/api/orders").header("Authorization", "Bearer " + customerToken))
+                .andExpect(status().isForbidden());
+        mvc.perform(put("/api/orders/1/status")
+                        .header("Authorization", "Bearer " + customerToken)
+                        .contentType("application/json")
+                        .content("{}"))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/messages").header("Authorization", "Bearer " + customerToken))
+                .andExpect(status().isForbidden());
+        verifyNoInteractions(products, categories, orders, messages);
+    }
+
+    @Test
+    void adminLoginAndMeIncludeAdminRole() throws Exception {
+        mvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + loginAdmin()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value("admin-test"))
+                .andExpect(jsonPath("$.roles[0]").value("ADMIN"));
     }
 
     @Test
@@ -176,7 +225,7 @@ class SecurityFlowTest {
 
     @Test
     void alteredSignatureFails() throws Exception {
-        String token = login();
+        String token = loginAdmin();
         int start = token.lastIndexOf('.') + 1;
         String altered = token.substring(0, start)
                 + (token.charAt(start) == 'A' ? 'B' : 'A')
@@ -188,9 +237,9 @@ class SecurityFlowTest {
     }
 
     @Test
-    void authenticatedInputStillValidated() throws Exception {
+    void adminInputStillValidated() throws Exception {
         mvc.perform(post("/api/products")
-                        .header("Authorization", "Bearer " + login())
+                        .header("Authorization", "Bearer " + loginAdmin())
                         .contentType("application/json")
                         .content("{\"name\":\"\",\"price\":-1,\"stock\":0,\"available\":true,\"categoryId\":-1}"))
                 .andExpect(status().isBadRequest())
@@ -199,11 +248,28 @@ class SecurityFlowTest {
     }
 
     @Test
-    void authenticatedDeleteReachesServiceAndPreservesConflict() throws Exception {
+    void adminDeleteReachesServiceAndPreservesConflict() throws Exception {
         doThrow(new BusinessConflictException("Desactiva primero")).when(products).delete(1L);
-        mvc.perform(delete("/api/products/1").header("Authorization", "Bearer " + login()))
+        mvc.perform(delete("/api/products/1").header("Authorization", "Bearer " + loginAdmin()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.detail").value("Desactiva primero"));
         verify(products).delete(1L);
+    }
+
+    @Test
+    void corsPreflightAllowsConfiguredOriginAndRejectsOthers() throws Exception {
+        mvc.perform(options("/api/products")
+                        .header("Origin", "http://127.0.0.1:5500")
+                        .header("Access-Control-Request-Method", "POST")
+                        .header("Access-Control-Request-Headers", "Authorization, Content-Type"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://127.0.0.1:5500"))
+                .andExpect(header().string("Access-Control-Expose-Headers", "Location"));
+
+        mvc.perform(options("/api/products")
+                        .header("Origin", "http://evil.example.com")
+                        .header("Access-Control-Request-Method", "POST"))
+                .andExpect(status().isForbidden())
+                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
     }
 }

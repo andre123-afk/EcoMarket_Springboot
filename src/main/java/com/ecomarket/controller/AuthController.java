@@ -16,7 +16,10 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -45,6 +48,11 @@ public class AuthController {
     @Operation(summary = "Consultar mi identidad", description = "Requiere token válido. No devuelve contraseñas ni el token.")
     @ApiResponse(responseCode = "200", description = "Usuario autenticado", useReturnTypeSchema = true)
     public UserResponse me(Authentication authentication) {
-        return new UserResponse(authentication.getName());
+        List<String> roles = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .filter(authority -> authority.startsWith("ROLE_"))
+                .map(authority -> authority.substring("ROLE_".length()))
+                .toList();
+        return new UserResponse(authentication.getName(), roles);
     }
 }

@@ -38,8 +38,12 @@ public class OrderController {
     @GetMapping
     @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Listar pedidos", description = "Más recientes primero. Filtro opcional por estado.")
-    @ApiResponse(responseCode = "401", description = "Autenticación requerida",
-            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponses({
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    })
     public List<OrderResponse> findAll(
             @Parameter(description = "PENDIENTE, PAGADO, ENVIADO, ENTREGADO o CANCELADO", example = "PAGADO")
             @RequestParam(name = "status", required = false) String status) {
@@ -99,6 +103,8 @@ public class OrderController {
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Estado actualizado", useReturnTypeSchema = true),
         @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "404", description = "El pedido no existe",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),

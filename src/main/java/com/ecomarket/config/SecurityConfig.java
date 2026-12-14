@@ -20,16 +20,21 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.*;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.List;
 
 /**
- * Configuración de Spring Security y Resource Server JWT (sesión 08).
+ * Configuración de Spring Security, JWT con roles y CORS (sesiones 08-09).
  */
 @Configuration
 public class SecurityConfig {
@@ -40,14 +45,17 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder encoder,
-                                                 @Value("${ecomarket.auth.username}") String username,
-                                                 @Value("${ecomarket.auth.password}") String password) {
-        if (username.isBlank() || password.isBlank()) {
-            throw new IllegalArgumentException("Configura la cuenta de práctica.");
+                                                 @Value("${ecomarket.auth.admin.username}") String admin,
+                                                 @Value("${ecomarket.auth.admin.password}") String adminPassword,
+                                                 @Value("${ecomarket.auth.customer.username}") String customer,
+                                                 @Value("${ecomarket.auth.customer.password}") String customerPassword) {
+        if (admin.isBlank() || customer.isBlank() || admin.equalsIgnoreCase(customer)
+                || adminPassword.isBlank() || customerPassword.isBlank()) {
+            throw new IllegalArgumentException("Configura dos cuentas distintas con sus contraseñas.");
         }
-        // Directorio de usuarios Java en memoria con BCrypt; no es una entidad ni BD H2.
-        return new InMemoryUserDetailsManager(User.withUsername(username)
-                .password(encoder.encode(password)).authorities("CATALOG_USER").build());
+        return new InMemoryUserDetailsManager(
+                User.withUsername(admin).password(encoder.encode(adminPassword)).roles("ADMIN").build(),
+                User.withUsername(customer).password(encoder.encode(customerPassword)).roles("CUSTOMER").build());
     }
 
     @Bean
@@ -83,9 +91,34 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityProblemHandlers errors) throws Exception {
+    public JwtAuthenticationConverter roleConverter() {
+        JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
+        roles.setAuthoritiesClaimName("roles");
+        roles.setAuthorityPrefix("ROLE_");
+        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+        converter.setJwtGrantedAuthoritiesConverter(roles);
+        return converter;
+    }
+
+    @Bean
+    public UrlBasedCorsConfigurationSource corsSource(@Value("${ecomarket.cors.origin}") String origin) {
+        CorsConfiguration policy = new CorsConfiguration();
+        policy.setAllowedOrigins(List.of(origin));
+        policy.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
+        policy.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        policy.setExposedHeaders(List.of("Location"));
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", policy);
+        return source;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityProblemHandlers errors,
+                                                   JwtAuthenticationConverter roleConverter,
+                                                   UrlBasedCorsConfigurationSource corsSource) throws Exception {
         return http
                 // API con Bearer explícito: sin cookies ni sesión HTTP.
+                .cors(cors -> cors.configurationSource(corsSource))
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .requestCache(AbstractHttpConfigurer::disable)
@@ -102,13 +135,18 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/cart/quote", "/api/orders", "/api/orders/*/payment",
                                 "/api/messages").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/orders/*").permitAll()
-                        .requestMatchers("/api/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/products", "/api/categories").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/products/*", "/api/categories/*", "/api/orders/*/status")
+                                .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/products/*", "/api/categories/*").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/orders", "/api/messages").hasRole("ADMIN")
                         .anyRequest().denyAll())
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint(errors)
                         .accessDeniedHandler(errors))
                 .oauth2ResourceServer(resource -> resource
-                        .jwt(jwt -> { })
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(roleConverter))
                         .authenticationEntryPoint(errors)
                         .accessDeniedHandler(errors))
                 .build();

@@ -54,6 +54,8 @@ public class CategoryController {
                         schema = @Schema(implementation = ValidationProblemDetail.class))),
         @ApiResponse(responseCode = "401", description = "Autenticación requerida",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "409", description = "Ya existe una categoría con ese nombre",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
@@ -68,6 +70,8 @@ public class CategoryController {
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Categoría actualizada", useReturnTypeSchema = true),
         @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "404", description = "La categoría no existe",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
@@ -85,6 +89,8 @@ public class CategoryController {
     @ApiResponses({
         @ApiResponse(responseCode = "204", description = "Categoría eliminada", content = @Content),
         @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "409", description = "La categoría tiene productos",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))

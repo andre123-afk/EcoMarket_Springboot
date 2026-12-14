@@ -9,17 +9,18 @@ window.EcoAuth = {
 };
 
 const Eco = (() => {
+    const API_BASE = location.origin === 'http://localhost:8081' ? '' : 'http://localhost:8081';
     const CLAVE_CARRITO = 'ecomarket-carrito';
     const dinero = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
     const fecha = new Intl.DateTimeFormat('es-CO', {dateStyle: 'medium', timeStyle: 'short'});
 
-    // fetch + lectura de errores ProblemDetail (S07/S08): usa "detail" y, si existe, "errors" por campo.
+    // fetch + lectura de errores ProblemDetail (S07/S09): usa "detail" y, si existe, "errors" por campo.
     async function api(ruta, opciones = {}) {
         const headers = new Headers(opciones.headers || {});
         if (window.EcoAuth && window.EcoAuth.token && ruta !== '/api/auth/login') {
             headers.set('Authorization', 'Bearer ' + window.EcoAuth.token);
         }
-        const respuesta = await fetch(ruta, {...opciones, headers});
+        const respuesta = await fetch(API_BASE + ruta, {...opciones, headers});
         if (respuesta.status === 401 && ruta !== '/api/auth/login'
                 && window.EcoAuth && typeof window.EcoAuth.onUnauthorized === 'function') {
             window.EcoAuth.onUnauthorized('Tu sesión no es válida o expiró. Inicia sesión nuevamente.');

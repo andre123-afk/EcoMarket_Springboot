@@ -265,8 +265,13 @@ $('form-login').addEventListener('submit', async e => {
         window.EcoAuth.token = res.accessToken;
         // Consultamos una ruta protegida: no decodificamos el JWT en el navegador.
         const user = await Eco.api('/api/auth/me');
+        const roles = Array.isArray(user.roles) ? user.roles : [];
+        if (!roles.includes('ADMIN')) {
+            cerrarSesion('Acceso solo para administradores (rol actual: ' + (roles.join(', ') || 'ninguno') + ').');
+            return;
+        }
         $('login-clave').value = '';
-        $('identidad-admin').textContent = 'Sesión de ' + user.username;
+        $('identidad-admin').textContent = 'Sesión de ' + user.username + ' (' + roles.join(', ') + ')';
         $('panel-login').hidden = true;
         $('admin-panel').hidden = false;
         aviso('Sesión iniciada. Ya puedes administrar EcoMarket.');

@@ -45,8 +45,12 @@ public class ContactMessageController {
     @GetMapping
     @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Listar mensajes", description = "Más recientes primero (panel admin).")
-    @ApiResponse(responseCode = "401", description = "Autenticación requerida",
-            content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponses({
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "403", description = "Requiere rol ADMIN",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    })
     public List<ContactMessageResponse> findAll() {
         return contactMessageService.findAll();
     }
