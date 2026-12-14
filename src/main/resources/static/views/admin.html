@@ -28,6 +28,25 @@
             <a href="carrito.html" class="icono-carrito" aria-label="Ver carrito">🛒 <span class="contador-carrito">0</span></a>
         </div>
     </header>
+
+    <!-- ===================== Inicio de sesión (S08) ===================== -->
+    <section id="panel-login" class="tarjeta-admin" style="max-width:460px;margin:2rem auto" aria-labelledby="titulo-login">
+        <h2 id="titulo-login">Iniciar sesión</h2>
+        <p class="texto-suave">Ingresa con tu cuenta de administración para gestionar productos, categorías, pedidos y mensajes.</p>
+        <form id="form-login" novalidate>
+            <div class="campo"><label for="login-usuario">Usuario *</label><input id="login-usuario" autocomplete="username" maxlength="80" required></div>
+            <div class="campo"><label for="login-clave">Contraseña *</label><input id="login-clave" type="password" autocomplete="current-password" maxlength="72" required></div>
+            <p id="login-error" class="aviso error" role="alert"></p>
+            <button type="submit" id="boton-login" class="boton boton-principal">Iniciar sesión</button>
+        </form>
+        <p class="texto-suave" style="margin-top:1rem">La sesión permanece solo en esta pestaña. Al recargar, vuelve a iniciar sesión.</p>
+    </section>
+
+    <div id="admin-panel" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:1rem 5% 0;gap:1rem;flex-wrap:wrap">
+        <span id="identidad-admin" class="texto-suave"></span>
+        <button type="button" id="boton-salir" class="boton boton-secundario">Cerrar sesión</button>
+    </div>
     <nav class="pestanas" role="tablist" aria-label="Secciones del panel">
         <button type="button" role="tab" aria-selected="true" data-panel="panel-productos">Productos</button>
         <button type="button" role="tab" aria-selected="false" data-panel="panel-categorias">Categorías</button>
@@ -123,6 +142,7 @@
                 </table>
             </div>
         </section>
+    </div>
     </div>
     <footer class="pie-principal">
         <div class="contenedor-pie">

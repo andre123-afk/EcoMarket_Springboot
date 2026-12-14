@@ -6,8 +6,11 @@ com/ecomarket/dto/OrderItemRequest.class
 com/ecomarket/dto/OrderItemResponse.class
 com/ecomarket/dto/CategoryResponse.class
 com/ecomarket/exception/ResourceNotFoundException.class
+com/ecomarket/config/SecurityConfig.class
 com/ecomarket/dto/ContactMessageResponse.class
+com/ecomarket/controller/AuthController.class
 com/ecomarket/service/ContactService.class
+com/ecomarket/dto/TokenResponse.class
 com/ecomarket/service/OrderService.class
 com/ecomarket/controller/ContactMessageController.class
 com/ecomarket/dto/CategoryRequest.class
@@ -19,6 +22,7 @@ com/ecomarket/entity/OrderItem.class
 com/ecomarket/dto/PaymentRequest.class
 com/ecomarket/controller/CartController.class
 com/ecomarket/entity/Payment.class
+com/ecomarket/dto/LoginRequest.class
 com/ecomarket/dto/CartRequest.class
 com/ecomarket/controller/ProductController.class
 com/ecomarket/dto/ProductResponse.class
@@ -30,6 +34,7 @@ com/ecomarket/exception/BusinessConflictException.class
 com/ecomarket/entity/CustomerOrder.class
 com/ecomarket/repository/ContactMessageRepository.class
 com/ecomarket/controller/WelcomeController.class
+com/ecomarket/security/SecurityProblemHandlers.class
 com/ecomarket/dto/OrderRequest.class
 com/ecomarket/entity/Category.class
 com/ecomarket/dto/CartLineResponse.class
@@ -41,12 +46,15 @@ com/ecomarket/dto/ValidationProblemDetail.class
 com/ecomarket/service/ScheduleService.class
 com/ecomarket/dto/CartQuoteResponse.class
 com/ecomarket/repository/OrderRepository.class
+com/ecomarket/service/JwtService.class
 com/ecomarket/repository/CategoryRepository.class
 com/ecomarket/exception/GlobalExceptionHandler.class
 com/ecomarket/repository/PaymentRepository.class
 com/ecomarket/service/CategoryService.class
 com/ecomarket/controller/OrderController.class
 com/ecomarket/controller/CategoryController.class
+com/ecomarket/service/AuthService.class
 com/ecomarket/dto/PaymentResponse.class
 com/ecomarket/dto/OrderResponse.class
 com/ecomarket/dto/OrderStatusRequest.class
+com/ecomarket/dto/UserResponse.class

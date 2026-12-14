@@ -2,14 +2,28 @@
 // Utilidades compartidas por todas las páginas.
 // El carrito del navegador guarda SOLO { productId, quantity }. Precios, stock, envío y
 // totales los calcula Spring Boot (POST /api/cart/quote y POST /api/orders).
+// S08: token JWT en memoria de la pestaña (no localStorage, sessionStorage ni cookies).
+window.EcoAuth = {
+    token: null,
+    onUnauthorized: null
+};
+
 const Eco = (() => {
     const CLAVE_CARRITO = 'ecomarket-carrito';
     const dinero = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
     const fecha = new Intl.DateTimeFormat('es-CO', {dateStyle: 'medium', timeStyle: 'short'});
 
-    // fetch + lectura de errores ProblemDetail (S07): usa "detail" y, si existe, "errors" por campo.
+    // fetch + lectura de errores ProblemDetail (S07/S08): usa "detail" y, si existe, "errors" por campo.
     async function api(ruta, opciones = {}) {
-        const respuesta = await fetch(ruta, opciones);
+        const headers = new Headers(opciones.headers || {});
+        if (window.EcoAuth && window.EcoAuth.token && ruta !== '/api/auth/login') {
+            headers.set('Authorization', 'Bearer ' + window.EcoAuth.token);
+        }
+        const respuesta = await fetch(ruta, {...opciones, headers});
+        if (respuesta.status === 401 && ruta !== '/api/auth/login'
+                && window.EcoAuth && typeof window.EcoAuth.onUnauthorized === 'function') {
+            window.EcoAuth.onUnauthorized('Tu sesión no es válida o expiró. Inicia sesión nuevamente.');
+        }
         if (!respuesta.ok) {
             let problema = null;
             try { problema = await respuesta.json(); } catch (e) { /* sin cuerpo JSON */ }

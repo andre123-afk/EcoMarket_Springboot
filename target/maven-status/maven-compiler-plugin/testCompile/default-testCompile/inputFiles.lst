@@ -1,5 +1,7 @@
-/home/camper/Documentos/ecomarket-api/src/test/java/com/ecomarket/GlobalExceptionHandlerTest.java
-/home/camper/Documentos/ecomarket-api/src/test/java/com/ecomarket/OrderValidationTest.java
-/home/camper/Documentos/ecomarket-api/src/test/java/com/ecomarket/ProductValidationTest.java
-/home/camper/Documentos/ecomarket-api/src/test/java/com/ecomarket/service/OrderServiceTest.java
-/home/camper/Documentos/ecomarket-api/src/test/java/com/ecomarket/service/ProductServiceTest.java
+/home/camper/Escritorio/EcoMarket_Springboot-1/src/test/java/com/ecomarket/GlobalExceptionHandlerTest.java
+/home/camper/Escritorio/EcoMarket_Springboot-1/src/test/java/com/ecomarket/JwtKeyTest.java
+/home/camper/Escritorio/EcoMarket_Springboot-1/src/test/java/com/ecomarket/OrderValidationTest.java
+/home/camper/Escritorio/EcoMarket_Springboot-1/src/test/java/com/ecomarket/ProductValidationTest.java
+/home/camper/Escritorio/EcoMarket_Springboot-1/src/test/java/com/ecomarket/SecurityFlowTest.java
+/home/camper/Escritorio/EcoMarket_Springboot-1/src/test/java/com/ecomarket/service/OrderServiceTest.java
+/home/camper/Escritorio/EcoMarket_Springboot-1/src/test/java/com/ecomarket/service/ProductServiceTest.java

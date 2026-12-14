@@ -1,7 +1,7 @@
 'use strict';
 // Panel admin. Solo envía formularios y muestra resultados: validaciones, reglas de borrado y
 // transiciones de pedidos las decide Spring Boot (los errores llegan como ProblemDetail).
-// Nota: todavía no hay inicio de sesión; la seguridad se agrega en la sesión 08.
+// S08: requiere inicio de sesión JWT (token guardado solo en memoria de la pestaña).
 const $ = id => document.getElementById(id);
 
 function aviso(texto, esError = false) {
@@ -234,11 +234,47 @@ async function cargarMensajes() {
     }
 }
 
-(async () => {
+// ---------- sesión JWT (S08) ----------
+function cerrarSesion(mensaje = '') {
+    window.EcoAuth.token = null;
+    $('admin-panel').hidden = true;
+    $('panel-login').hidden = false;
+    $('login-error').textContent = mensaje;
+    $('identidad-admin').textContent = '';
+    $('login-clave').value = '';
+    aviso('');
+}
+
+window.EcoAuth.onUnauthorized = cerrarSesion;
+
+$('boton-salir').addEventListener('click', () => {
+    cerrarSesion('Sesión cerrada en esta pestaña.');
+});
+
+$('form-login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const botonLogin = $('boton-login');
+    if (botonLogin.disabled) return;
+    botonLogin.disabled = true;
+    $('login-error').textContent = '';
     try {
+        const res = await Eco.enviarJson('/api/auth/login', 'POST', {
+            username: $('login-usuario').value,
+            password: $('login-clave').value
+        });
+        window.EcoAuth.token = res.accessToken;
+        // Consultamos una ruta protegida: no decodificamos el JWT en el navegador.
+        const user = await Eco.api('/api/auth/me');
+        $('login-clave').value = '';
+        $('identidad-admin').textContent = 'Sesión de ' + user.username;
+        $('panel-login').hidden = true;
+        $('admin-panel').hidden = false;
+        aviso('Sesión iniciada. Ya puedes administrar EcoMarket.');
         await cargarCategorias();
         await cargarProductos();
-    } catch (e) {
-        aviso(Eco.mensajeError(e), true);
+    } catch (err) {
+        cerrarSesion(Eco.mensajeError(err));
+    } finally {
+        botonLogin.disabled = false;
     }
-})();
+});

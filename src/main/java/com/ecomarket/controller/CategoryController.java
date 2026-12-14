@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ProblemDetail;
@@ -44,12 +45,15 @@ public class CategoryController {
     }
 
     @PostMapping
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Crear una categoría")
     @ApiResponses({
         @ApiResponse(responseCode = "201", description = "Categoría creada", useReturnTypeSchema = true),
         @ApiResponse(responseCode = "400", description = "Nombre inválido",
                 content = @Content(mediaType = "application/problem+json",
                         schema = @Schema(implementation = ValidationProblemDetail.class))),
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "409", description = "Ya existe una categoría con ese nombre",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
@@ -59,9 +63,12 @@ public class CategoryController {
     }
 
     @PutMapping("/{id}")
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Renombrar una categoría")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Categoría actualizada", useReturnTypeSchema = true),
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "404", description = "La categoría no existe",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "409", description = "El nombre ya lo usa otra categoría",
@@ -73,9 +80,12 @@ public class CategoryController {
     }
 
     @DeleteMapping("/{id}")
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(summary = "Eliminar una categoría", description = "Solo si no tiene productos.")
     @ApiResponses({
         @ApiResponse(responseCode = "204", description = "Categoría eliminada", content = @Content),
+        @ApiResponse(responseCode = "401", description = "Autenticación requerida",
+                content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
         @ApiResponse(responseCode = "409", description = "La categoría tiene productos",
                 content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
