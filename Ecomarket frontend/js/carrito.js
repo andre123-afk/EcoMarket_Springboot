@@ -31,7 +31,7 @@ function pintar(cotizacion) {
     cotizacion.lines.forEach(linea => {
         const nodo = $('plantilla-linea').content.cloneNode(true);
         const img = nodo.querySelector('img');
-        img.src = linea.imageUrl || '/img/icons/logo.jpeg';
+        img.src = Eco.imagen(linea.imageUrl);
         img.alt = linea.name;
         nodo.querySelector('h3').textContent = linea.name;
         nodo.querySelector('.precio-unitario').textContent = Eco.dinero.format(linea.unitPrice) + ' c/u';

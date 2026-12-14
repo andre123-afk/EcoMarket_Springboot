@@ -9,7 +9,7 @@
         productos.forEach(p => {
             const tarjeta = document.getElementById('plantilla-destacado').content.cloneNode(true);
             const img = tarjeta.querySelector('img');
-            img.src = p.imageUrl || '/img/icons/logo.jpeg';
+            img.src = Eco.imagen(p.imageUrl);
             img.alt = p.name;
             tarjeta.querySelector('h3').textContent = p.name;
             tarjeta.querySelector('.precio-producto').textContent = Eco.dinero.format(p.price);

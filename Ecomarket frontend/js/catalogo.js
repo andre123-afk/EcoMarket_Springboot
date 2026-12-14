@@ -56,7 +56,7 @@ function pintar(productos) {
         etiqueta.textContent = p.purchasable ? 'En stock' : 'Agotado';
         etiqueta.classList.add(p.purchasable ? 'en-stock' : 'sin-stock');
         const img = tarjeta.querySelector('img');
-        img.src = p.imageUrl || '/img/icons/logo.jpeg';
+        img.src = Eco.imagen(p.imageUrl);
         img.alt = p.name;
         // textContent (no innerHTML) para que un nombre con HTML no se ejecute.
         tarjeta.querySelector('.categoria-tarjeta').textContent = p.category ? p.category.name : '';

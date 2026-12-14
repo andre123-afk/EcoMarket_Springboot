@@ -10,6 +10,8 @@ window.EcoAuth = {
 
 const Eco = (() => {
     const API_BASE = location.origin === 'http://localhost:8081' ? '' : 'http://localhost:8081';
+    // Carpeta raíz del frontend, calculada desde la ubicación de js/comun.js.
+    const RAIZ = new URL('..', document.currentScript.src);
     const CLAVE_CARRITO = 'ecomarket-carrito';
     const dinero = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
     const fecha = new Intl.DateTimeFormat('es-CO', {dateStyle: 'medium', timeStyle: 'short'});
@@ -51,6 +53,11 @@ const Eco = (() => {
 
     function mensajeError(e) {
         return e instanceof TypeError ? 'No hay conexión con la API. ¿Está corriendo Spring Boot?' : e.message;
+    }
+
+    // La BD guarda rutas como /img/products/P6.jpg: se resuelven desde la carpeta del frontend.
+    function imagen(ruta) {
+        return new URL((ruta || 'img/icons/logo.jpeg').replace(/^\/+/, ''), RAIZ).href;
     }
 
     // ---------- carrito (solo IDs y cantidades) ----------
@@ -124,7 +131,7 @@ const Eco = (() => {
     document.addEventListener('DOMContentLoaded', actualizarContador);
 
     return {
-        api, enviarJson, mensajeError, dinero, fecha, notificar, ESTADOS, METODOS,
+        api, enviarJson, imagen, mensajeError, dinero, fecha, notificar, ESTADOS, METODOS,
         leerCarrito, agregarAlCarrito, cambiarCantidad, quitarDelCarrito, vaciarCarrito, actualizarContador
     };
 })();
