@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu pedido - EcoMarket</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/api.css">
+</head>
+<body>
+<div class="contenedor-borde">
+    <header class="encabezado-principal">
+        <div class="logotipo"><a href="../index.html">EcoMarket</a></div>
+        <nav class="navegacion-principal" aria-label="Principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="sobre-nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+        <div class="acciones-encabezado">
+            <a href="productos.html" aria-label="Buscar en el catálogo">🔍</a>
+            <a href="carrito.html" class="icono-carrito" aria-label="Ver carrito">🛒 <span class="contador-carrito">0</span></a>
+        </div>
+    </header>
+    <main class="contenedor">
+        <div class="pagina-blanca">
+            <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+            <div id="contenido" hidden>
+                <h1>Pedido #<span id="numero"></span> <span id="estado" class="estado-pedido"></span></h1>
+                <p class="texto-suave">Creado el <span id="fecha"></span> · Guarda este número para consultar tu pedido.</p>
+
+                <div class="datos-pedido">
+                    <section class="tarjeta-admin">
+                        <h2>Entrega</h2>
+                        <dl>
+                            <dt>Nombre</dt><dd id="cliente"></dd>
+                            <dt>Correo</dt><dd id="correo"></dd>
+                            <dt>Teléfono</dt><dd id="telefono"></dd>
+                            <dt>Dirección</dt><dd id="direccion"></dd>
+                        </dl>
+                    </section>
+                    <section class="tarjeta-admin">
+                        <h2>Pago</h2>
+                        <dl id="datos-pago">
+                            <dt>Método</dt><dd id="pago-metodo"></dd>
+                            <dt>Estado</dt><dd id="pago-estado"></dd>
+                            <dt>Referencia</dt><dd id="pago-referencia"></dd>
+                            <dt>Fecha</dt><dd id="pago-fecha"></dd>
+                        </dl>
+                        <form id="form-pago" class="fila-botones" hidden>
+                            <p class="texto-suave" style="width:100%">Este pedido está pendiente de pago.</p>
+                            <select id="metodo" aria-label="Método de pago" style="padding:.6rem;border-radius:8px;border:2px solid var(--gris)">
+                                <option value="NEQUI">Nequi</option>
+                                <option value="PSE">PSE</option>
+                                <option value="TARJETA">Tarjeta (simulado)</option>
+                                <option value="CONTRA_ENTREGA">Contra entrega</option>
+                            </select>
+                            <button type="submit" class="boton boton-principal">Pagar ahora</button>
+                        </form>
+                    </section>
+                </div>
+
+                <section class="tarjeta-admin">
+                    <h2>Productos</h2>
+                    <div class="contenedor-tabla">
+                        <table class="tabla-admin">
+                            <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead>
+                            <tbody id="lineas"></tbody>
+                        </table>
+                    </div>
+                    <div class="resumen-totales" style="max-width:320px;margin:1rem 0 0 auto">
+                        <div><span>Subtotal</span><strong id="subtotal"></strong></div>
+                        <div><span>Envío</span><strong id="envio"></strong></div>
+                        <div class="total"><span>Total</span><span id="total"></span></div>
+                    </div>
+                </section>
+
+                <div class="fila-botones" style="margin-top:1.5rem">
+                    <a href="productos.html" class="boton boton-secundario">Seguir comprando</a>
+                    <button type="button" id="boton-cancelar" class="boton boton-peligro" hidden>Cancelar pedido</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="pie-principal">
+        <div class="contenedor-pie">
+            <div class="informacion-pie">
+                <h3>EcoMarket</h3>
+                <p>Promoviendo un estilo de vida consciente y respetuoso con el medio ambiente.</p>
+                <a class="correo-pie" href="mailto:contacto@ecomarket.example.com">contacto@ecomarket.example.com</a>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="productos.html">Catálogo</a></li>
+                    <li><a href="carrito.html">Mi carrito</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Administración</h4>
+                <ul>
+                    <li><a href="admin.html">Panel admin</a></li>
+                    <li><a href="/swagger-ui.html">Documentación de la API</a></li>
+                </ul>
+            </div>
+            <div class="redes-pie">
+                <h4>Síguenos</h4>
+                <div class="iconos-sociales">
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="base-pie">
+            <p>&copy; 2026 EcoMarket. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</div>
+<script src="../js/comun.js"></script>
+<script src="../js/pedido.js"></script>
+</body>
+</html>

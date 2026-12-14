@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - EcoMarket</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/api.css">
+</head>
+<body>
+<div class="contenedor-borde">
+    <header class="encabezado-principal">
+        <div class="logotipo"><a href="../index.html">EcoMarket</a></div>
+        <nav class="navegacion-principal" aria-label="Principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="sobre-nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+        <div class="acciones-encabezado">
+            <a href="productos.html" aria-label="Buscar en el catálogo">🔍</a>
+            <a href="carrito.html" class="icono-carrito" aria-label="Ver carrito">🛒 <span class="contador-carrito">0</span></a>
+        </div>
+    </header>
+    <main class="contenedor">
+        <div class="pagina-blanca">
+            <h1>Tu carrito</h1>
+            <p class="texto-suave">Los precios, el stock y el total los calcula el servidor en cada cambio.</p>
+            <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
+            <div id="carrito-vacio" class="carrito-vacio" hidden>
+                <p>Tu carrito está vacío.</p>
+                <a href="productos.html" class="boton boton-principal">Ir al catálogo</a>
+            </div>
+
+            <div id="disposicion" class="disposicion-carrito" hidden>
+                <section aria-label="Productos del carrito">
+                    <div id="lineas" class="lista-lineas"></div>
+                </section>
+
+                <aside class="tarjeta-admin">
+                    <h2>Resumen</h2>
+                    <div class="resumen-totales">
+                        <div><span>Subtotal</span><strong id="subtotal"></strong></div>
+                        <div><span>Envío</span><strong id="envio"></strong></div>
+                        <div class="total"><span>Total</span><span id="total"></span></div>
+                    </div>
+                    <p id="nota-envio" class="texto-suave"></p>
+
+                    <h2 style="margin-top:1.2rem">Datos de entrega</h2>
+                    <form id="form-compra" novalidate>
+                        <div class="campo">
+                            <label for="nombre">Nombre completo *</label>
+                            <input id="nombre" maxlength="120" autocomplete="name" required>
+                        </div>
+                        <div class="campo">
+                            <label for="correo">Correo *</label>
+                            <input id="correo" type="email" maxlength="150" autocomplete="email" required>
+                        </div>
+                        <div class="campo">
+                            <label for="telefono">Teléfono *</label>
+                            <input id="telefono" maxlength="30" autocomplete="tel" required>
+                        </div>
+                        <div class="campo">
+                            <label for="direccion">Dirección de envío *</label>
+                            <input id="direccion" maxlength="255" autocomplete="street-address" required>
+                        </div>
+                        <fieldset class="metodos-pago">
+                            <legend>Método de pago</legend>
+                            <label><input type="radio" name="metodo" value="NEQUI" checked> Nequi</label>
+                            <label><input type="radio" name="metodo" value="PSE"> PSE</label>
+                            <label><input type="radio" name="metodo" value="TARJETA"> Tarjeta</label>
+                            <label><input type="radio" name="metodo" value="CONTRA_ENTREGA"> Contra entrega</label>
+                        </fieldset>
+                        <p class="texto-suave">🔒 Pago simulado de proyecto académico: no se piden ni guardan datos de tarjeta.</p>
+                        <button type="submit" id="boton-comprar" class="boton boton-principal" style="width:100%">Confirmar y pagar</button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <template id="plantilla-linea">
+        <article class="linea-carrito">
+            <img src="" alt="">
+            <h3></h3>
+            <div class="linea-controles">
+                <span class="precio-unitario texto-suave"></span>
+                <span class="cantidad">
+                    <button type="button" class="menos" aria-label="Quitar una unidad">−</button>
+                    <span class="valor"></span>
+                    <button type="button" class="mas" aria-label="Añadir una unidad">+</button>
+                </span>
+                <button type="button" class="enlace-quitar">Quitar</button>
+                <span class="subtotal-linea"></span>
+            </div>
+            <p class="aviso-linea"></p>
+        </article>
+    </template>
+    <footer class="pie-principal">
+        <div class="contenedor-pie">
+            <div class="informacion-pie">
+                <h3>EcoMarket</h3>
+                <p>Promoviendo un estilo de vida consciente y respetuoso con el medio ambiente.</p>
+                <a class="correo-pie" href="mailto:contacto@ecomarket.example.com">contacto@ecomarket.example.com</a>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="productos.html">Catálogo</a></li>
+                    <li><a href="carrito.html">Mi carrito</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Administración</h4>
+                <ul>
+                    <li><a href="admin.html">Panel admin</a></li>
+                    <li><a href="/swagger-ui.html">Documentación de la API</a></li>
+                </ul>
+            </div>
+            <div class="redes-pie">
+                <h4>Síguenos</h4>
+                <div class="iconos-sociales">
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="base-pie">
+            <p>&copy; 2026 EcoMarket. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</div>
+<script src="../js/comun.js"></script>
+<script src="../js/carrito.js"></script>
+</body>
+</html>

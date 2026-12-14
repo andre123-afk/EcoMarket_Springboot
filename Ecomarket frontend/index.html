@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMarket - Compra responsable, vive sostenible</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/api.css">
+</head>
+<body>
+<div class="contenedor-borde">
+    <header class="encabezado-principal">
+        <div class="logotipo"><a href="index.html">EcoMarket</a></div>
+        <nav class="navegacion-principal" aria-label="Principal">
+            <ul>
+                <li><a href="index.html" class="activo" aria-current="page">Inicio</a></li>
+                <li><a href="views/productos.html">Productos</a></li>
+                <li><a href="views/sobre-nosotros.html">Nosotros</a></li>
+                <li><a href="views/contacto.html">Contacto</a></li>
+                <li><a href="views/blog.html">Blog</a></li>
+            </ul>
+        </nav>
+        <div class="acciones-encabezado">
+            <a href="views/productos.html" aria-label="Buscar en el catálogo">🔍</a>
+            <a href="views/carrito.html" class="icono-carrito" aria-label="Ver carrito">🛒 <span class="contador-carrito">0</span></a>
+        </div>
+    </header>
+    <main>
+        <section class="seccion-hero">
+            <div class="contenido-hero">
+                <h1>Compra responsable, vive sostenible</h1>
+                <p>Descubre nuestra selección de productos ecológicos y biodegradables para el día a día.
+                   Envío gratis desde 50 USD.</p>
+                <div class="botones-hero">
+                    <a href="views/productos.html" class="boton boton-principal">Explorar tienda</a>
+                    <a href="views/sobre-nosotros.html" class="boton boton-secundario">Saber más</a>
+                </div>
+            </div>
+        </section>
+        <section class="productos-destacados contenedor">
+            <h2 class="titulo-seccion">Productos destacados</h2>
+            <!-- Antes: 6 tarjetas escritas a mano (con nombres y precios que no coincidían).
+                 Ahora: GET /api/products/featured decide cuáles mostrar. -->
+            <p id="estado-destacados" class="estado-catalogo" aria-live="polite">Cargando productos…</p>
+            <div id="rejilla-destacados" class="rejilla-productos-inicio"></div>
+        </section>
+    </main>
+    <template id="plantilla-destacado">
+        <article class="tarjeta-producto">
+            <div class="imagen-tarjeta"><img src="" alt=""></div>
+            <div class="contenido-tarjeta">
+                <h3></h3>
+                <p class="precio-producto"></p>
+                <p class="descripcion-tarjeta"></p>
+                <div class="acciones-tarjeta">
+                    <a href="views/productos.html" class="boton boton-secundario boton-comprar">Ver catálogo</a>
+                    <button type="button" class="boton boton-principal boton-comprar">Añadir 🛒</button>
+                </div>
+            </div>
+        </article>
+    </template>
+    <footer class="pie-principal">
+        <div class="contenedor-pie">
+            <div class="informacion-pie">
+                <h3>EcoMarket</h3>
+                <p>Promoviendo un estilo de vida consciente y respetuoso con el medio ambiente.</p>
+                <a class="correo-pie" href="mailto:contacto@ecomarket.example.com">contacto@ecomarket.example.com</a>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="views/productos.html">Catálogo</a></li>
+                    <li><a href="views/carrito.html">Mi carrito</a></li>
+                    <li><a href="views/contacto.html">Contacto</a></li>
+                    <li><a href="views/blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="enlaces-pie">
+                <h4>Administración</h4>
+                <ul>
+                    <li><a href="views/admin.html">Panel admin</a></li>
+                    <li><a href="/swagger-ui.html">Documentación de la API</a></li>
+                </ul>
+            </div>
+            <div class="redes-pie">
+                <h4>Síguenos</h4>
+                <div class="iconos-sociales">
+                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="base-pie">
+            <p>&copy; 2026 EcoMarket. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</div>
+<script src="js/comun.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

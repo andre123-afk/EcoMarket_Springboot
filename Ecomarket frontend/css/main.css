@@ -1,0 +1,51 @@
+:root {
+    --primario: #2ecc71;
+    --primario-oscuro: #27ae60;
+    --fondo-crema: #f5f5dc;
+    --oscuro: #2c3e50;
+    --claro: #fff;
+    --gris-claro: #f8f9fa;
+    --gris: #bdc3c7;
+    --error: #e74c3c;
+    --exito: #2ecc71;
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    color: var(--oscuro);
+    background: var(--claro);
+    line-height: 1.6;
+    background-image: url('../img/fondo/fondo.jpeg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}

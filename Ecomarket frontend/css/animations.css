@@ -1,0 +1,126 @@
+.tarjeta-producto,
+.tarjeta-catalogo {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.tarjeta-producto:hover,
+.tarjeta-catalogo:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgb(44, 62, 80);
+}
+
+.boton:hover {
+    filter: brightness(1.1);
+}
+
+.navegacion-principal a:hover,
+.navegacion-principal a.active {
+    color: var(--primario-oscuro);
+}
+
+.escala-icono-social,
+.iconos-sociales a {
+    display: inline-block;
+    transition: transform .3s cubic-bezier(.175, .885, .32, 1.275), color .2s ease;
+    padding: 4px 8px;
+    margin-right: 5px;
+    border: 2px double var(--oscuro);
+    border-radius: 20px;
+}
+
+.escala-icono-social:hover,
+.iconos-sociales a:hover {
+    transform: scale(1.2);
+    color: var(--primario);
+    border-color: var(--primario);
+}
+
+@keyframes entradaHaciaArriba {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contenido-hero {
+    animation: entradaHaciaArriba 1s;
+}
+
+@keyframes entradaDesdeIzquierda {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes entradaDesdeDerecha {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.imagen-historia {
+    animation: entradaDesdeIzquierda .8s both;
+}
+
+.texto-historia h2 {
+    animation: entradaDesdeDerecha .7s .1s both;
+}
+
+.texto-historia p {
+    animation: entradaDesdeDerecha .7s both;
+}
+
+.texto-historia p:nth-of-type(1) {
+    animation-delay: .2s;
+}
+
+.texto-historia p:nth-of-type(2) {
+    animation-delay: .35s;
+}
+
+.seccion-pilares-valores .titulo-seccion {
+    animation: entradaHaciaArriba .7s both;
+}
+
+.pilar-item {
+    animation: entradaHaciaArriba .7s both;
+}
+
+.pilar-item:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.pilar-item:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .imagen-historia,
+    .texto-historia h2,
+    .texto-historia p,
+    .seccion-pilares-valores .titulo-seccion,
+    .pilar-item {
+        animation: none;
+    }
+
+    .pilar-item {
+        transition: none;
+    }
+}
