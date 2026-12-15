@@ -1,0 +1,10 @@
+com/ecomarket/service/ProductServiceTest.class
+com/ecomarket/JwtKeyTest.class
+com/ecomarket/OrderValidationTest.class
+com/ecomarket/ProductValidationTest.class
+com/ecomarket/service/OrderServiceTest.class
+com/ecomarket/SecurityFlowTest$Config.class
+com/ecomarket/GlobalExceptionHandlerTest.class
+com/ecomarket/service/CustomerServiceTest.class
+com/ecomarket/SecurityFlowTest.class
+com/ecomarket/CustomerValidationTest.class

@@ -99,6 +99,15 @@ public class OrderService {
         return toResponse(findOrder(id));
     }
 
+    // Historial de un cliente: pedidos hechos con su correo, más recientes primero.
+    public List<OrderResponse> findByCustomerEmail(String email) {
+        List<OrderResponse> responses = new ArrayList<>();
+        for (CustomerOrder order : orderRepository.findByCustomerEmailIgnoreCaseOrderByIdDesc(email)) {
+            responses.add(toResponse(order));
+        }
+        return responses;
+    }
+
     // Crea el pedido de forma estricta: si un producto no existe → 404; sin stock → 409.
     // @Transactional: si falla la tercera línea, tampoco se guardan las dos primeras
     // ni se descuenta su stock (rollback).

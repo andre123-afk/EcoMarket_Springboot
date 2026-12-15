@@ -141,6 +141,8 @@ public class SecurityConfig {
                                 .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/products/*", "/api/categories/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/orders", "/api/messages").hasRole("ADMIN")
+                        // Clientes: datos personales, solo ADMIN en todas las operaciones.
+                        .requestMatchers("/api/customers", "/api/customers/**").hasRole("ADMIN")
                         .anyRequest().denyAll())
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint(errors)
