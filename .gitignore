@@ -1,0 +1,6 @@
+# IDE (IntelliJ)
+.idea/
+*.iml
+
+# Build de Maven
+target/

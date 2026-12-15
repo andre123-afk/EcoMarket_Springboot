@@ -15,7 +15,7 @@ public class CustomerOrder {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Datos del comprador (todavía no hay usuarios: la autenticación llega en la sesión 08).
+    // Datos del comprador: comprar no exige cuenta, por eso se guardan en el propio pedido.
     @Column(name = "customer_name", nullable = false, length = 120)
     private String customerName;
 
