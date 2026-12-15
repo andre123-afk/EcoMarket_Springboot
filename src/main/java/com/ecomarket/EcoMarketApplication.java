@@ -40,13 +40,10 @@ public class EcoMarketApplication {
  * Requisitos: MySQL encendido (database/schema.sql + database/data.sql ejecutados)
  * y esta clase en ejecución.
  *
- * PÁGINAS
- *   Inicio (destacados) ....... http://localhost:8081/
- *   Catálogo con filtros ...... http://localhost:8081/views/productos.html
- *   Carrito y compra .......... http://localhost:8081/views/carrito.html
- *   Detalle de pedido ......... http://localhost:8081/views/pedido.html?id=1
- *   Contacto (guarda mensaje) . http://localhost:8081/views/contacto.html
- *   Panel admin ............... http://localhost:8081/views/admin.html
+ * FRONTEND (carpeta "Ecomarket frontend", fuera del backend; S09)
+ *   Abrir "Ecomarket frontend/index.html" desde IntelliJ (servidor integrado, puerto 63342),
+ *   que es el origen permitido en ecomarket.cors.origin. Las páginas llaman a la API en
+ *   http://localhost:8081. Panel admin: views/admin.html (requiere login como ADMIN).
  *
  * DOCUMENTACIÓN (S06)
  *   Swagger UI ................ http://localhost:8081/swagger-ui.html

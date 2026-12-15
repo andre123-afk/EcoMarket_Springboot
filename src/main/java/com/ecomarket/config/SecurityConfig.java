@@ -127,8 +127,8 @@ public class SecurityConfig {
                 .logout(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(access -> access
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/views/**", "/css/**", "/js/**", "/img/**",
-                                "/favicon.ico", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        // El frontend vive fuera del backend (carpeta "Ecomarket frontend"); aquí solo Swagger.
+                        .requestMatchers(HttpMethod.GET, "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/welcome", "/api/store", "/api/contact", "/api/schedule",
                                 "/api/products", "/api/products/**", "/api/categories", "/api/categories/**").permitAll()

@@ -12,7 +12,7 @@
   <artifactId>ecomarket-api</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <name>ecomarket-api</name>
-  <description>EcoMarket: tienda ecológica migrada de HTML estático a Spring Boot (temas S01-S08)</description>
+  <description>EcoMarket: tienda ecológica migrada de HTML estático a Spring Boot (temas S01-S09)</description>
   <properties>
     <java.version>21</java.version>
   </properties>
